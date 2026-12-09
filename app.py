@@ -1,6 +1,7 @@
 # Importing essential libraries and modules
 
-from flask import Flask, render_template, request, Markup
+from flask import Flask, render_template, request, redirect
+from markupsafe import Markup
 import numpy as np
 import pandas as pd
 from utils.disease import disease_dic
@@ -110,7 +111,7 @@ def predict_image(img, model=disease_model):
         transforms.Resize(256),
         transforms.ToTensor(),
     ])
-    image = Image.open(io.BytesIO(img))
+    image = Image.open(io.BytesIO(img)).convert("RGB")
     img_t = transform(image)
     img_u = torch.unsqueeze(img_t, 0)
 
