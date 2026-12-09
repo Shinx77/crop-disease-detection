@@ -36,7 +36,7 @@ Miniconda is required to manage dependencies in an isolated environment.
 3. Clone the repository using:
 
 ```
-git clone https://github.com/Surveinit/crop-detector.git
+git clone https://github.com/Shinx77/crop-disease-detection
 ```
 
 4. Navigate into the cloned folder:
