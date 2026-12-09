@@ -1,5 +1,5 @@
 # Importing essential libraries and modules
-
+import os
 from flask import Flask, render_template, request, redirect
 from markupsafe import Markup
 import numpy as np
@@ -263,4 +263,7 @@ def disease_prediction():
 
 # ===============================================================================================
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000))
+    )

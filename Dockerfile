@@ -8,7 +8,7 @@ WORKDIR /app
 COPY . /app
 
 # Upgrade pip and install dependencies
-RUN pip install --upgrade pip
+RUN pip install --upgrade "pip<22.4"
 RUN pip install -r requirements.txt
 
 # Expose the port your Flask app runs on (adjust if needed)
